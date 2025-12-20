@@ -36,11 +36,18 @@ def user2(name, surname, age):
     return f"<h1>Hello {name} {surname}, you are {age} years old!</h1>"
 
 
-def insert_data():
-    from datetime import datetime
+## Database fns
 
-    new_user = User(name="Python User", date_joined=datetime.now())
-    db.session.add(new_user)
+
+def update_first_user():
+    user = User.query.first()
+    user.name = "Flask User"
+    db.session.commit()
+
+
+def delete_first_user():
+    user = User.query.first()
+    db.session.delete(user)
     db.session.commit()
 
 
