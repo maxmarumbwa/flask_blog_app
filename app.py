@@ -36,6 +36,14 @@ def user2(name, surname, age):
     return f"<h1>Hello {name} {surname}, you are {age} years old!</h1>"
 
 
+def insert_data():
+    from datetime import datetime
+
+    new_user = User(name="Python User", date_joined=datetime.now())
+    db.session.add(new_user)
+    db.session.commit()
+
+
 # Run the application
 if __name__ == "__main__":
     app.run(debug=True)
